@@ -1,4 +1,6 @@
+import { lazy } from 'react'
 import type { Language } from '../hooks/useLanguage'
+import type { Theme } from '../hooks/useTheme'
 import { translations } from '../data/translations'
 import { STACK, hoverColor } from '../data/stack'
 import skillsScene from '../assets/scenes/skills.webp'
@@ -7,6 +9,7 @@ import floatCode from '../assets/scenes/float-code.webp'
 import floatDatabase from '../assets/scenes/float-database.webp'
 import { FloatingScene, type Floater } from './FloatingScene'
 import { Reveal } from './Reveal'
+import { Scene3D } from './three/Scene3D'
 
 const SKILLS_FLOATERS: Floater[] = [
   { src: floatBrowser, x: -6, y: 30, width: 18, depth: 1.3, period: 6, sway: -4 },
@@ -14,19 +17,21 @@ const SKILLS_FLOATERS: Floater[] = [
   { src: floatDatabase, x: 86, y: 70, width: 11, depth: 1, period: 7, sway: 3 },
 ]
 
-export function Skills({ language }: { language: Language }) {
+const SkillsGlobe3D = lazy(() => import('./three/SkillsGlobe3D'))
+
+export function Skills({ language, theme }: { language: Language; theme: Theme }) {
   const { skills } = translations[language]
 
   return (
     <section id="skills" className="shell section grid items-center gap-12 lg:grid-cols-2">
       <Reveal from="left" className="order-2 lg:order-1">
-        <FloatingScene
-          src={skillsScene}
-          width={904}
-          height={885}
-          floaters={SKILLS_FLOATERS}
+        <Scene3D
           className="mx-auto w-full max-w-[480px]"
-        />
+          aspect={904 / 885}
+          fallback={<FloatingScene src={skillsScene} width={904} height={885} floaters={SKILLS_FLOATERS} />}
+        >
+          {(scene) => <SkillsGlobe3D {...scene} theme={theme} />}
+        </Scene3D>
       </Reveal>
 
       <Reveal from="right" className="order-1 lg:order-2">
