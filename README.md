@@ -93,5 +93,5 @@ npm run preview
 **Matheus Vaz**
 
 - [GitHub](https://github.com/Teuuzim)
-- [LinkedIn](https://linkedin.com/in/matheus-vaz-1a3a2021a)
+- [LinkedIn](https://linkedin.com/in/matheus-vaz123)
 - [E-mail](mailto:matheusvaz01@yahoo.com.br)

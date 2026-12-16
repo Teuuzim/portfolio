@@ -7,7 +7,7 @@ export const profile = {
   fullName: 'Matheus Henrique Vaz Marques',
   email: 'matheusvaz01@yahoo.com.br',
   github: 'https://github.com/Teuuzim',
-  linkedin: 'https://linkedin.com/in/matheus-vaz-1a3a2021a',
+  linkedin: 'https://linkedin.com/in/matheus-vaz123',
   photo: '/Teu.jpg',
 } as const
 
