@@ -1,4 +1,6 @@
+import { lazy } from 'react'
 import type { Language } from '../hooks/useLanguage'
+import type { Theme } from '../hooks/useTheme'
 import { translations } from '../data/translations'
 import { profile, resumeHref } from '../data/profile'
 import heroScene from '../assets/scenes/hero.webp'
@@ -8,6 +10,7 @@ import floatCode from '../assets/scenes/float-code.webp'
 import floatGear from '../assets/scenes/float-gear.webp'
 import { FloatingScene, type Floater } from './FloatingScene'
 import { Reveal } from './Reveal'
+import { Scene3D } from './three/Scene3D'
 
 const HERO_FLOATERS: Floater[] = [
   { src: floatCode, x: -3, y: 6, width: 17, depth: 1.2, period: 5.5, sway: -5 },
@@ -17,13 +20,17 @@ const HERO_FLOATERS: Floater[] = [
 ]
 import { SocialMedia } from './SocialMedia'
 
+// three.js ships in its own chunk, fetched while the intro screen is up.
+const HeroScene3D = lazy(() => import('./three/HeroScene3D'))
+
 interface GreetingProps {
   language: Language
+  theme: Theme
   /** False while the intro screen is still up, so the entrance isn't spent behind it. */
   play: boolean
 }
 
-export function Greeting({ language, play }: GreetingProps) {
+export function Greeting({ language, theme, play }: GreetingProps) {
   const { hero, labels } = translations[language]
 
   return (
@@ -57,15 +64,15 @@ export function Greeting({ language, play }: GreetingProps) {
       </Reveal>
 
       <Reveal from="right" when={play} delay={0.1}>
-        <FloatingScene
-          src={heroScene}
-          width={967}
-          height={767}
-          floaters={HERO_FLOATERS}
-          play={play}
-          eager
+        <Scene3D
           className="mx-auto w-full max-w-[580px]"
-        />
+          aspect={967 / 767}
+          fallback={
+            <FloatingScene src={heroScene} width={967} height={767} floaters={HERO_FLOATERS} play={play} eager />
+          }
+        >
+          {(scene) => <HeroScene3D {...scene} theme={theme} play={play} />}
+        </Scene3D>
       </Reveal>
     </section>
   )

@@ -37,7 +37,7 @@ function App() {
       />
       {/* overflow-x-clip keeps the side slide-ins from widening the page on mobile. */}
       <main id="main-content" className="overflow-x-clip">
-        <Greeting language={language} play={splashDone} />
+        <Greeting language={language} theme={theme} play={splashDone} />
         <Skills language={language} />
         <Education language={language} />
         <Experience language={language} />
