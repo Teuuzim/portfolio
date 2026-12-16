@@ -1,20 +1,6 @@
-import type { SimpleIcon } from 'simple-icons'
-import {
-  siCss,
-  siExpress,
-  siGit,
-  siHtml5,
-  siJavascript,
-  siLaravel,
-  siMysql,
-  siNextdotjs,
-  siNodedotjs,
-  siPhp,
-  siReact,
-  siTailwindcss,
-} from 'simple-icons'
 import type { Language } from '../hooks/useLanguage'
 import { translations } from '../data/translations'
+import { STACK, hoverColor } from '../data/stack'
 import skillsScene from '../assets/scenes/skills.webp'
 import floatBrowser from '../assets/scenes/float-browser.webp'
 import floatCode from '../assets/scenes/float-code.webp'
@@ -27,28 +13,6 @@ const SKILLS_FLOATERS: Floater[] = [
   { src: floatCode, x: 84, y: 4, width: 14, depth: 1.6, period: 5, sway: 6 },
   { src: floatDatabase, x: 86, y: 70, width: 11, depth: 1, period: 7, sway: 3 },
 ]
-
-const STACK: { label: string; icon: SimpleIcon }[] = [
-  { label: 'react', icon: siReact },
-  { label: 'next.js', icon: siNextdotjs },
-  { label: 'javascript', icon: siJavascript },
-  { label: 'html-5', icon: siHtml5 },
-  { label: 'css', icon: siCss },
-  { label: 'tailwind', icon: siTailwindcss },
-  { label: 'node.js', icon: siNodedotjs },
-  { label: 'express', icon: siExpress },
-  { label: 'php', icon: siPhp },
-  { label: 'laravel', icon: siLaravel },
-  { label: 'mysql', icon: siMysql },
-  { label: 'git', icon: siGit },
-]
-
-/** Near-black brand colors would vanish on the dark theme, so those follow the text color instead. */
-function hoverColor(hex: string) {
-  const value = parseInt(hex, 16)
-  const luminance = (0.299 * (value >> 16) + 0.587 * ((value >> 8) & 255) + 0.114 * (value & 255)) / 255
-  return luminance < 0.2 ? 'rgb(var(--color-fg))' : `#${hex}`
-}
 
 export function Skills({ language }: { language: Language }) {
   const { skills } = translations[language]
