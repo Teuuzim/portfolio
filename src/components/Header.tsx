@@ -70,8 +70,8 @@ export function Header({ language, theme, onLanguageToggle, onThemeToggle }: Hea
   const links = [
     { href: '#skills', label: t.skills },
     { href: '#education', label: t.education },
-    { href: '#experience', label: t.experience },
     { href: '#projects', label: t.projects },
+    { href: '#experience', label: t.experience },
     { href: resumeHref(language), label: t.resume, download: true },
     { href: '#contact', label: t.contact },
   ]

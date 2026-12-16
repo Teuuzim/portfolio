@@ -40,8 +40,8 @@ function App() {
         <Greeting language={language} theme={theme} play={splashDone} />
         <Skills language={language} theme={theme} />
         <Education language={language} />
-        <Experience language={language} />
         <Projects language={language} />
+        <Experience language={language} />
         <Contact language={language} />
       </main>
       <Footer language={language} />
