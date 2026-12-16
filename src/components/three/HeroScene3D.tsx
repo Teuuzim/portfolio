@@ -41,8 +41,8 @@ function Rig({ drag, pointer, children }: { drag: DragRef; pointer: Pointer; chi
     const { camera } = state
     camera.position.x = THREE.MathUtils.damp(camera.position.x, pointer.current.x * 1.3, 4, step)
     camera.position.y = THREE.MathUtils.damp(camera.position.y, 2.4 - pointer.current.y * 0.9, 4, step)
-    camera.position.z = THREE.MathUtils.damp(camera.position.z, 7.5 + scroll * 3, 4, step)
-    camera.lookAt(0, -0.25, 0)
+    camera.position.z = THREE.MathUtils.damp(camera.position.z, 7.9 + scroll * 3, 4, step)
+    camera.lookAt(0, -0.45, 0)
   })
 
   return <group ref={group}>{children}</group>
@@ -72,7 +72,7 @@ export default function HeroScene3D({ theme, play, active, onReady, onFail }: He
         shadows
         dpr={[1, 1.5]}
         frameloop={active ? 'always' : 'never'}
-        camera={{ position: [0, 2.4, 7.5], fov: 34 }}
+        camera={{ position: [0, 2.4, 7.9], fov: 34 }}
         onCreated={onReady}
       >
         <ContextGuard onLost={onFail} />

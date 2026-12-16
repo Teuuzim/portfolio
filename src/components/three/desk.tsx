@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { RoundedBox } from '@react-three/drei'
 import * as THREE from 'three'
+import { profile } from '../../data/profile'
 
 // ─── Monitor screen: real code, typed on a 2D canvas (no font downloads). ───
 
@@ -17,7 +18,7 @@ const C = '#697098'
 const CODE: Token[][] = [
   [['// ola, mundo 👋', C]],
   [['const ', K], ['dev', T], [' = {', P]],
-  [['  nome', T], [': ', P], ["'Matheus'", S], [',', P]],
+  [['  nome', T], [': ', P], [`'${profile.firstName}'`, S], [',', P]],
   [['  stack', T], [': [', P], ["'react'", S], [', ', P], ["'node'", S], ['],', P]],
   [['  cafe', T], [': ', P], ['Infinity', K], [',', P]],
   [['}', P]],
