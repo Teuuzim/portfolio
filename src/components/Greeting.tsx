@@ -3,7 +3,8 @@ import type { Language } from '../hooks/useLanguage'
 import type { Theme } from '../hooks/useTheme'
 import { translations } from '../data/translations'
 import { profile, resumeHref } from '../data/profile'
-import heroScene from '../assets/scenes/hero.webp'
+import heroDark from '../assets/scenes/hero-dark.webp'
+import heroLight from '../assets/scenes/hero-light.webp'
 import floatBolt from '../assets/scenes/float-bolt.webp'
 import floatChat from '../assets/scenes/float-chat.webp'
 import floatCode from '../assets/scenes/float-code.webp'
@@ -12,11 +13,15 @@ import { FloatingScene, type Floater } from './FloatingScene'
 import { Reveal } from './Reveal'
 import { Scene3D } from './three/Scene3D'
 
+// Black hoodie on the light theme, white on the dark one, so it never blends into the page.
+const HERO_ART = { light: heroLight, dark: heroDark }
+
+// Kept clear of the face and the raised hand.
 const HERO_FLOATERS: Floater[] = [
-  { src: floatCode, x: -3, y: 6, width: 17, depth: 1.2, period: 5.5, sway: -5 },
-  { src: floatBolt, x: 87, y: -2, width: 9, depth: 1.7, period: 4.5, sway: 8 },
-  { src: floatChat, x: 85, y: 44, width: 15, depth: 0.9, period: 6.5, sway: 4 },
-  { src: floatGear, x: 0, y: 60, width: 12, depth: 1.4, period: 7, sway: 30 },
+  { src: floatCode, x: 0, y: 8, width: 17, depth: 1.2, period: 5.5, sway: -5 },
+  { src: floatBolt, x: 82, y: 0, width: 9, depth: 1.7, period: 4.5, sway: 8 },
+  { src: floatChat, x: 86, y: 20, width: 14, depth: 0.9, period: 6.5, sway: 4 },
+  { src: floatGear, x: 2, y: 38, width: 11, depth: 1.4, period: 7, sway: 30 },
 ]
 import { SocialMedia } from './SocialMedia'
 
@@ -66,9 +71,9 @@ export function Greeting({ language, theme, play }: GreetingProps) {
       <Reveal from="right" when={play} delay={0.1}>
         <Scene3D
           className="mx-auto w-full max-w-[580px]"
-          aspect={967 / 767}
+          aspect={960 / 835}
           fallback={
-            <FloatingScene src={heroScene} width={967} height={767} floaters={HERO_FLOATERS} play={play} eager />
+            <FloatingScene src={HERO_ART[theme]} width={960} height={835} floaters={HERO_FLOATERS} play={play} eager />
           }
         >
           {(scene) => <HeroScene3D {...scene} theme={theme} play={play} />}

@@ -210,7 +210,7 @@ export function Mug({ accent }: { accent: string }) {
 
 export function Plant() {
   return (
-    <group position={[-1.14, 0.03, -0.05]}>
+    <group position={[-1.18, 0.03, -0.38]}>
       <mesh castShadow>
         <cylinderGeometry args={[0.16, 0.11, 0.26, 8]} />
         <meshStandardMaterial color="#d9774f" flatShading />

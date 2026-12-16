@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react'
+import { Suspense, useEffect, useMemo, useRef } from 'react'
 import type { MutableRefObject } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
@@ -7,6 +7,7 @@ import { cssColor } from '../../lib/css'
 import { Keyboard, Lamp, Monitor, Mug, Plant, Table } from './desk'
 import { Fireflies, Island } from './island'
 import { ContextGuard, Pop } from './parts'
+import { PhotoFrame } from './PhotoFrame'
 import type { SceneProps } from './Scene3D'
 import { Symbols } from './symbols'
 import { useDrag, type DragRef } from './useDrag'
@@ -105,6 +106,11 @@ export default function HeroScene3D({ theme, play, active, onReady, onFail }: He
           <Pop play={play} delay={0.7}>
             <Mug accent={rim} />
           </Pop>
+          <Suspense fallback={null}>
+            <Pop play={play} delay={0.75}>
+              <PhotoFrame theme={theme} accent={accent} />
+            </Pop>
+          </Suspense>
           <Pop play={play} delay={0.8}>
             <Plant />
           </Pop>
