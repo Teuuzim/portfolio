@@ -35,3 +35,10 @@ export function hoverColor(hex: string) {
   const luminance = (0.299 * (value >> 16) + 0.587 * ((value >> 8) & 255) + 0.114 * (value & 255)) / 255
   return luminance < 0.2 ? 'rgb(var(--color-fg))' : `#${hex}`
 }
+
+/** Near-black brands would vanish on the dark theme, same rule as the 2D icons. */
+export function logoColor(hex: string, dark: boolean) {
+  const color = hoverColor(hex)
+  if (color.startsWith('#')) return color
+  return dark ? '#ffffff' : '#1c1f2b'
+}

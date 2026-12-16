@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Canvas, useFrame, type ThreeEvent } from '@react-three/fiber'
 import { Html } from '@react-three/drei'
 import * as THREE from 'three'
-import { STACK, hoverColor } from '../../data/stack'
+import { STACK, logoColor } from '../../data/stack'
 import type { Theme } from '../../hooks/useTheme'
 import { cssColor } from '../../lib/css'
 import { fibonacciSphere, type Point3 } from '../../lib/sphere'
@@ -13,13 +13,6 @@ import { useDrag, type DragRef } from './useDrag'
 
 const RADIUS = 2.15
 const POSITIONS = fibonacciSphere(STACK.length, RADIUS)
-
-/** Near-black brands would vanish on the dark theme, same rule as the 2D icons. */
-function logoColor(hex: string, dark: boolean) {
-  const color = hoverColor(hex)
-  if (color.startsWith('#')) return color
-  return dark ? '#ffffff' : '#1c1f2b'
-}
 
 interface LogoProps {
   index: number
