@@ -74,19 +74,29 @@ function Logo({ index, position, color, onHover }: LogoProps) {
 /** The wireframe planet the logos orbit, with two tilted rings. */
 function Core({ accent, soft }: { accent: string; soft: string }) {
   const rings = useRef<THREE.Group>(null)
+  const shell = useRef<THREE.Mesh>(null)
+  const heart = useRef<THREE.Mesh>(null)
   useFrame((_, delta) => {
+    const step = Math.min(delta, 0.05)
+    if (shell.current) shell.current.rotation.y += step * 0.3
+    if (heart.current) {
+      heart.current.rotation.x -= step * 0.35
+      heart.current.rotation.y -= step * 0.5
+    }
+    // A ring spun on its own axis looks still, so these tumble across the other two.
     rings.current?.children.forEach((ring, i) => {
-      ring.rotation.z += delta * (i ? -0.35 : 0.25)
+      ring.rotation.x += step * (i ? -0.3 : 0.4)
+      ring.rotation.y += step * (i ? 0.45 : -0.25)
     })
   })
 
   return (
     <group>
-      <mesh>
+      <mesh ref={shell}>
         <icosahedronGeometry args={[1.25, 2]} />
         <meshBasicMaterial color={soft} wireframe transparent opacity={0.45} />
       </mesh>
-      <mesh>
+      <mesh ref={heart}>
         <icosahedronGeometry args={[0.8, 1]} />
         <meshStandardMaterial color={accent} emissive={accent} emissiveIntensity={0.6} flatShading roughness={0.3} />
       </mesh>
@@ -139,10 +149,10 @@ export default function SkillsGlobe3D({ theme, active, onReady, onFail }: Skills
         <ambientLight intensity={dark ? 0.9 : 0.8} />
         <directionalLight position={[3, 4, 5]} intensity={dark ? 1.6 : 1.4} />
         <directionalLight position={[-4, -2, -3]} color={soft} intensity={3} />
-        <Pop play>
-          <Core accent={accent} soft={soft} />
-        </Pop>
         <Globe drag={drag} held={held}>
+          <Pop play>
+            <Core accent={accent} soft={soft} />
+          </Pop>
           {STACK.map(({ label, icon }, i) => (
             <Logo key={label} index={i} position={POSITIONS[i]} color={logoColor(icon.hex, dark)} onHover={onHover} />
           ))}
