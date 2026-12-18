@@ -44,8 +44,8 @@ export default function HeroCanvas({ active, theme, pointer }: HeroCanvasProps) 
         <Float speed={1.4} rotationIntensity={0.25} floatIntensity={0.8}>
           <Astronaut
             theme={theme}
-            target={mobile ? [0, -1.1, 0] : [1.7, -0.5, 0]}
-            scale={mobile ? 0.8 : 1.15}
+            target={mobile ? [0, -1.7, 0] : [1.7, -0.5, 0]}
+            scale={mobile ? 0.62 : 1.15}
           />
         </Float>
       </Suspense>

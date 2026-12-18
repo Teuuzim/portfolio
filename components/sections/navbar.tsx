@@ -12,7 +12,7 @@ import { useScrolled } from "@/hooks/use-scrolled";
 const SECTION_IDS = NAV_ITEMS.map((item) => item.id);
 
 const BUTTON =
-  "inline-flex h-10 min-w-10 items-center justify-center rounded-full border border-line px-3 text-sm font-medium transition-colors hover:border-accent";
+  "h-10 min-w-10 items-center justify-center rounded-full border border-line px-3 text-sm font-medium transition-colors hover:border-accent";
 
 export function Navbar() {
   const { language, theme, toggleLanguage, toggleTheme } = usePreferences();
@@ -28,7 +28,7 @@ export function Navbar() {
       }`}
     >
       <nav aria-label={pt ? "Principal" : "Main"} className="mx-auto flex h-[72px] max-w-6xl items-center justify-between px-5">
-        <a href="#home" className="text-lg font-bold tracking-tight">
+        <a href="#home" className="whitespace-nowrap text-base font-bold tracking-tight sm:text-lg">
           {HERO_NAME}
           <span className="text-accent-2">.</span>
         </a>
@@ -56,7 +56,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={toggleLanguage}
-            className={BUTTON}
+            className={`${BUTTON} inline-flex`}
             aria-label={pt ? "Mudar o idioma para inglês" : "Change language to Portuguese"}
           >
             {pt ? "EN" : "PT"}
@@ -64,7 +64,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={toggleTheme}
-            className={BUTTON}
+            className={`${BUTTON} inline-flex`}
             aria-label={pt ? "Alternar o tema" : "Toggle the theme"}
           >
             {theme === "dark" ? "☀" : "☾"}
@@ -72,7 +72,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => setOpen((value) => !value)}
-            className={`${BUTTON} md:hidden`}
+            className={`${BUTTON} inline-flex md:hidden`}
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? (pt ? "Fechar o menu" : "Close the menu") : pt ? "Abrir o menu" : "Open the menu"}

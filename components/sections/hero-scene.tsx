@@ -20,7 +20,7 @@ export function HeroScene() {
   const pointer = usePointer();
 
   return (
-    <div ref={frame} aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+    <div ref={frame} aria-hidden className="pointer-events-none absolute inset-0 -z-10 opacity-60 md:opacity-100">
       {enabled && (
         <SceneBoundary>
           <HeroCanvas active={visible} theme={theme} pointer={pointer} />

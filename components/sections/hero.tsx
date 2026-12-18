@@ -27,7 +27,7 @@ export function Hero() {
   const intro = pick(FLIP_INTRO, language);
 
   return (
-    <section id="home" className="relative flex min-h-screen items-center overflow-hidden c-space pb-24 pt-28">
+    <section id="home" className="relative flex min-h-screen items-center overflow-hidden c-space pb-72 pt-28 md:pb-24">
       <HeroScene />
       <ParallaxBackground />
 
