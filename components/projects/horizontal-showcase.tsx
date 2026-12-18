@@ -23,9 +23,9 @@ export function HorizontalShowcase({ heading }: { heading: React.ReactNode }) {
       <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden px-5 pt-20">
         <div className="mx-auto w-full max-w-6xl">{heading}</div>
         <motion.ul ref={track} style={{ x }} className="flex w-max gap-6 pl-[max(1.25rem,calc((100vw-72rem)/2))] pr-6">
-          {PROJECTS.map((project) => (
+          {PROJECTS.map((project, index) => (
             <li key={project.id} className="w-[26rem] shrink-0">
-              <ProjectCard project={project} />
+              <ProjectCard project={project} index={index} />
             </li>
           ))}
         </motion.ul>

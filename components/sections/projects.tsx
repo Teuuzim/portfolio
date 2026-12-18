@@ -34,10 +34,10 @@ export function Projects() {
           <div className="mx-auto max-w-6xl">
             {heading}
             <ul className="grid gap-6 md:grid-cols-2">
-              {PROJECTS.map((project) => (
+              {PROJECTS.map((project, index) => (
                 <li key={project.id}>
                   <Reveal className="h-full">
-                    <ProjectCard project={project} />
+                    <ProjectCard project={project} index={index} />
                   </Reveal>
                 </li>
               ))}
