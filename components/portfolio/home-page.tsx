@@ -8,6 +8,7 @@ import { Footer } from "@/components/sections/footer";
 import { Hero } from "@/components/sections/hero";
 import { Navbar } from "@/components/sections/navbar";
 import { Projects } from "@/components/sections/projects";
+import { Skills } from "@/components/sections/skills";
 
 export function HomePage() {
   const { language } = usePreferences();
@@ -21,6 +22,7 @@ export function HomePage() {
       <main id="main-content" className="overflow-x-clip">
         <Hero />
         <About />
+        <Skills />
         <Experiences />
         <Projects />
         <Contact />
