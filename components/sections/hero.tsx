@@ -13,6 +13,7 @@ import {
   HERO_TAGLINE,
   STATS,
 } from "@/constants/hero-constants";
+import { HeroScene } from "@/components/sections/hero-scene";
 import { pick } from "@/helpers/localize";
 
 const PRIMARY = "bg-gradient-to-r from-accent to-accent-2 text-white hover:opacity-90";
@@ -24,7 +25,8 @@ export function Hero() {
 
   return (
     <section id="home" className="relative flex min-h-screen items-center overflow-hidden px-5 pb-16 pt-28">
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+      <HeroScene />
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-20">
         <div className="absolute -left-32 top-10 h-96 w-96 rounded-full bg-accent/25 blur-[120px]" />
         <div className="absolute -right-24 bottom-0 h-96 w-96 rounded-full bg-accent-2/20 blur-[120px]" />
       </div>
