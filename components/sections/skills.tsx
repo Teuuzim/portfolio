@@ -16,7 +16,7 @@ import { useScene3D } from "@/hooks/use-scene-3d";
 const SkillsGlobeCanvas = dynamic(() => import("@/components/globe/skills-globe-canvas"), { ssr: false });
 
 export function Skills() {
-  const { language, theme } = usePreferences();
+  const { language } = usePreferences();
   const enabled = useScene3D();
   const frame = useRef<HTMLDivElement>(null);
   const visible = useInView(frame);
@@ -38,7 +38,7 @@ export function Skills() {
         <ul aria-label={pick(STACK_LIST_LABEL, language)} className={enabled ? "sr-only" : "grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-6"}>
           {STACK.map((item) => (
             <li key={item.label} className="flex flex-col items-center gap-2 rounded-2xl border border-line bg-card p-4 text-sm">
-              <svg viewBox="0 0 24 24" className="size-8" fill={logoColor(item.icon.hex, theme === "dark")} aria-hidden>
+              <svg viewBox="0 0 24 24" className="size-8" fill={logoColor(item.icon.hex)} aria-hidden>
                 <path d={item.icon.path} />
               </svg>
               {item.label}
@@ -49,7 +49,7 @@ export function Skills() {
         {enabled && (
           <div ref={frame} aria-hidden className="h-[26rem] w-full sm:h-[32rem]">
             <SceneBoundary>
-              <SkillsGlobeCanvas active={visible} theme={theme} progress={scrollYProgress} />
+              <SkillsGlobeCanvas active={visible} progress={scrollYProgress} />
             </SceneBoundary>
           </div>
         )}

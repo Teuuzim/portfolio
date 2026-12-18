@@ -19,14 +19,14 @@ export const viewport: Viewport = {
   themeColor: "#05060f",
 };
 
-/** Applies the saved theme (dark by default) before first paint, so there is no flash. */
-const THEME_SCRIPT = `try{if(sessionStorage.getItem('intro-played'))document.documentElement.classList.add('intro-played');var s=localStorage.getItem('portfolio-theme');var d=s?s==='dark':true;if(d)document.documentElement.classList.add('dark');if(localStorage.getItem('portfolio-language')==='en')document.documentElement.lang='en'}catch(e){document.documentElement.classList.add('dark')}`;
+/** Applies the saved language and the played-intro flag before first paint, so there is no flash. */
+const PREFS_SCRIPT = `try{if(sessionStorage.getItem('intro-played'))document.documentElement.classList.add('intro-played');if(localStorage.getItem('portfolio-language')==='en')document.documentElement.lang='en'}catch(e){}`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="pt-BR" className={montserrat.variable} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: PREFS_SCRIPT }} />
       </head>
       <body>
         <PreferencesProvider>{children}</PreferencesProvider>

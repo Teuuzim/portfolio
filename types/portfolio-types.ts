@@ -1,5 +1,4 @@
 export type Language = "pt" | "en";
-export type Theme = "light" | "dark";
 
 /** A value that exists once per language. */
 export type Localized<T> = Readonly<Record<Language, T>>;

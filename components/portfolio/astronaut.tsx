@@ -5,27 +5,24 @@ import { useFrame } from "@react-three/fiber";
 import { RoundedBox } from "@react-three/drei";
 import { easing } from "maath";
 import type { Group } from "three";
-import type { Theme } from "@/types/portfolio-types";
-
 interface AstronautProps {
-  theme: Theme;
   /** Where the astronaut settles, after floating in from above. */
   target: [number, number, number];
   scale: number;
 }
 
-const SUIT = { dark: "#f4f6ff", light: "#c3cbe8" } as const;
+const SUIT = "#f4f6ff";
 const ACCENT = "#8b7cff";
 const JOINT = "#2a2f48";
 
 /** An astronaut built from primitives: capsules for limbs, a sphere helmet and a glossy visor. */
-export function Astronaut({ theme, target, scale }: AstronautProps) {
+export function Astronaut({ target, scale }: AstronautProps) {
   const root = useRef<Group>(null);
   const leftArm = useRef<Group>(null);
   const rightArm = useRef<Group>(null);
   const leftLeg = useRef<Group>(null);
   const rightLeg = useRef<Group>(null);
-  const suit = SUIT[theme];
+  const suit = SUIT;
 
   useFrame((state, delta) => {
     const t = state.clock.elapsedTime;

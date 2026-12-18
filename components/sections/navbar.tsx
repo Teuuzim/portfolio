@@ -15,7 +15,7 @@ const BUTTON =
   "h-10 min-w-10 items-center justify-center rounded-full border border-line px-3 text-sm font-medium transition-colors hover:border-accent";
 
 export function Navbar() {
-  const { language, theme, toggleLanguage, toggleTheme } = usePreferences();
+  const { language, toggleLanguage } = usePreferences();
   const [open, setOpen] = useState(false);
   const scrolled = useScrolled(NAV_SCROLLED_AT);
   const active = useActiveSection(SECTION_IDS);
@@ -60,14 +60,6 @@ export function Navbar() {
             aria-label={pt ? "Mudar o idioma para inglês" : "Change language to Portuguese"}
           >
             {pt ? "EN" : "PT"}
-          </button>
-          <button
-            type="button"
-            onClick={toggleTheme}
-            className={`${BUTTON} inline-flex`}
-            aria-label={pt ? "Alternar o tema" : "Toggle the theme"}
-          >
-            {theme === "dark" ? "☀" : "☾"}
           </button>
           <button
             type="button"

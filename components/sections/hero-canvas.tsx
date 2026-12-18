@@ -8,11 +8,9 @@ import type { RefObject } from "react";
 import { Astronaut } from "@/components/portfolio/astronaut";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import type { Pointer } from "@/helpers/pointer";
-import type { Theme } from "@/types/portfolio-types";
 
 interface HeroCanvasProps {
   active: boolean;
-  theme: Theme;
   pointer: RefObject<Pointer>;
 }
 
@@ -25,7 +23,7 @@ function Rig({ pointer }: { pointer: RefObject<Pointer> }) {
   return null;
 }
 
-export default function HeroCanvas({ active, theme, pointer }: HeroCanvasProps) {
+export default function HeroCanvas({ active, pointer }: HeroCanvasProps) {
   const mobile = useMediaQuery("(max-width: 853px)");
 
   return (
@@ -35,15 +33,14 @@ export default function HeroCanvas({ active, theme, pointer }: HeroCanvasProps) 
       frameloop={active ? "always" : "never"}
       gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
     >
-      <ambientLight intensity={theme === "dark" ? 0.7 : 1.1} />
-      <directionalLight position={[3, 4, 3]} intensity={theme === "dark" ? 2.4 : 2} />
+      <ambientLight intensity={0.7} />
+      <directionalLight position={[3, 4, 3]} intensity={2.4} />
       <pointLight position={[-3, 1, -2]} intensity={25} color="#2fd4ee" />
       <pointLight position={[2, -2, 2]} intensity={12} color="#8b7cff" />
-      {theme === "dark" && <Stars radius={60} depth={40} count={2500} factor={3.5} fade speed={0.6} />}
+      <Stars radius={60} depth={40} count={2500} factor={3.5} fade speed={0.6} />
       <Suspense fallback={null}>
         <Float speed={1.4} rotationIntensity={0.25} floatIntensity={0.8}>
           <Astronaut
-            theme={theme}
             target={mobile ? [0, -1.7, 0] : [1.7, -0.5, 0]}
             scale={mobile ? 0.62 : 1.15}
           />

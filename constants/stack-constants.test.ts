@@ -20,11 +20,10 @@ describe('STACK', () => {
 
 describe('logoColor', () => {
   it('keeps the brand color in 3D', () => {
-    expect(logoColor('61DAFB', true)).toBe('#61DAFB')
+    expect(logoColor('61DAFB')).toBe('#61DAFB')
   })
 
-  it('swaps near-black brands for a color that shows on each theme', () => {
-    expect(logoColor('000000', true)).toBe('#ffffff')
-    expect(logoColor('000000', false)).toBe('#1c1f2b')
+  it('swaps near-black brands for white so they show on the dark background', () => {
+    expect(logoColor('000000')).toBe('#ffffff')
   })
 })
