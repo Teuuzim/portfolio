@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Semantic colors switch with the theme; change the accent here to re-theme. */
+:root {
+  color-scheme: light;
+  --bg: #f6f7fb;
+  --fg: #0b1020;
+  --muted: #5b6478;
+  --card: #ffffff;
+  --line: #dfe3ee;
+  --accent: #5b4bff;
+  --accent-2: #00a3c4;
+}
+
+:root.dark {
+  color-scheme: dark;
+  --bg: #05060f;
+  --fg: #f2f4ff;
+  --muted: #9aa3bd;
+  --card: #0d1020;
+  --line: #1e2440;
+  --accent: #8b7cff;
+  --accent-2: #2fd4ee;
+}
+
+@theme inline {
+  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-card: var(--card);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    margin: 0;
+    min-width: 20rem;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.3s, color 0.3s;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-2);
+    outline-offset: 3px;
+    border-radius: 0.25rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  .skip-link {
+    position: fixed;
+    left: 1rem;
+    top: -4rem;
+    z-index: 100;
+    border-radius: 0.5rem;
+    background: var(--accent);
+    padding: 0.5rem 1rem;
+    color: #fff;
+    transition: top 0.2s;
+  }
+
+  .skip-link:focus {
+    top: 1rem;
+  }
+}
+
+/* Endless horizontal strip for the skills marquee. */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-50% - var(--gap, 1rem) / 2));
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: var(--gap, 1rem);
+  animation: marquee var(--duration, 35s) linear infinite;
+}
+
+.marquee-track.reverse {
+  animation-direction: reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}

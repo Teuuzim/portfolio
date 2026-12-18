@@ -1,7 +1,14 @@
 node_modules
+.next
+out
 dist
+next-env.d.ts
+*.tsbuildinfo
 .DS_Store
 *.local
+.env
+.env*.local
+.vercel
 .netlify
 
 .claude/settings.local.json

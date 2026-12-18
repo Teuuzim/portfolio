@@ -1,0 +1,31 @@
+"use client";
+
+import { usePreferences } from "@/components/providers/preferences-provider";
+import { About } from "@/components/sections/about";
+import { Contact } from "@/components/sections/contact";
+import { Experiences } from "@/components/sections/experiences";
+import { Footer } from "@/components/sections/footer";
+import { Hero } from "@/components/sections/hero";
+import { Navbar } from "@/components/sections/navbar";
+import { Projects } from "@/components/sections/projects";
+
+export function HomePage() {
+  const { language } = usePreferences();
+
+  return (
+    <>
+      <a href="#main-content" className="skip-link">
+        {language === "pt" ? "Ir para o conteúdo principal" : "Skip to main content"}
+      </a>
+      <Navbar />
+      <main id="main-content" className="overflow-x-clip">
+        <Hero />
+        <About />
+        <Experiences />
+        <Projects />
+        <Contact />
+      </main>
+      <Footer />
+    </>
+  );
+}
