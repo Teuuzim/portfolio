@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { Language } from '../hooks/useLanguage'
 import type { Theme } from '../hooks/useTheme'
 import { translations } from '../data/translations'
@@ -66,6 +66,19 @@ export function Header({ language, theme, onLanguageToggle, onThemeToggle }: Hea
   const t = translations[language].nav
   const [open, setOpen] = useState(false)
   const hidden = useHideOnScroll()
+  const menuButton = useRef<HTMLButtonElement>(null)
+
+  // Esc closes the mobile menu and hands focus back to the button that opened it.
+  useEffect(() => {
+    if (!open) return
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      setOpen(false)
+      menuButton.current?.focus()
+    }
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
+  }, [open])
 
   const links = [
     { href: '#skills', label: t.skills },
@@ -110,6 +123,7 @@ export function Header({ language, theme, onLanguageToggle, onThemeToggle }: Hea
           </button>
           <ThemeSwitch theme={theme} label={t.theme} onToggle={onThemeToggle} />
           <button
+            ref={menuButton}
             type="button"
             className="grid h-10 w-10 place-items-center rounded text-fg xl:hidden"
             aria-label={open ? t.close : t.menu}
