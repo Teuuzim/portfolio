@@ -39,3 +39,10 @@ export const STATS: readonly Stat[] = [
   { value: "2", label: { pt: "lojas usando o CRM", en: "stores using the CRM" } },
   { value: "PT·EN", label: { pt: "nativo e avançado", en: "native and advanced" } },
 ];
+
+export const HERO_AVAILABLE: Localized<string> = {
+  pt: "Disponível para novos projetos",
+  en: "Available for new projects",
+};
+
+export const SCROLL_LABEL: Localized<string> = { pt: "Rolar", en: "Scroll" };

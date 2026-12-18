@@ -6,7 +6,7 @@ import { AnimatePresence, motion } from "motion/react";
 const INTERVAL_MS = 2400;
 
 /** Cycles through the words. Reduced-motion users get the swap without the slide. */
-export function FlipWords({ words }: { words: readonly string[] }) {
+export function FlipWords({ words, className = "" }: { words: readonly string[]; className?: string }) {
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
@@ -21,7 +21,7 @@ export function FlipWords({ words }: { words: readonly string[] }) {
       <AnimatePresence mode="wait" initial={false}>
         <motion.span
           key={word}
-          className="inline-block bg-gradient-to-r from-accent to-accent-2 bg-clip-text text-transparent"
+          className={`text-gradient inline-block ${className}`}
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -12 }}

@@ -2,6 +2,13 @@ import type { Localized } from "@/types/portfolio-types";
 
 export const ABOUT_TITLE: Localized<string> = { pt: "Sobre mim", en: "About me" };
 
+export const ABOUT_EYEBROW: Localized<string> = { pt: "Sobre", en: "About" };
+
+export const ABOUT_HEADLINE: Localized<{ plain: string; highlight: string }> = {
+  pt: { plain: "Sistemas e automações que", highlight: "as pessoas realmente usam." },
+  en: { plain: "Systems and automations that", highlight: "people actually use." },
+};
+
 export const ABOUT_PARAGRAPHS: Localized<readonly string[]> = {
   pt: [
     "Sou formado em Ciência da Computação pela FUMEC e trabalho entre o desenvolvimento web e a automação com IA. Gosto de entender como a empresa opera antes de escrever a primeira linha.",

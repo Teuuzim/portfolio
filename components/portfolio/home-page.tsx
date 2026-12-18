@@ -1,6 +1,7 @@
 "use client";
 
 import { usePreferences } from "@/components/providers/preferences-provider";
+import { PageLoader } from "@/components/portfolio/page-loader";
 import { About } from "@/components/sections/about";
 import { Contact } from "@/components/sections/contact";
 import { Experiences } from "@/components/sections/experiences";
@@ -15,6 +16,7 @@ export function HomePage() {
 
   return (
     <>
+      <PageLoader />
       <a href="#main-content" className="skip-link">
         {language === "pt" ? "Ir para o conteúdo principal" : "Skip to main content"}
       </a>

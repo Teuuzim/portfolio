@@ -20,7 +20,7 @@ export const viewport: Viewport = {
 };
 
 /** Applies the saved theme (dark by default) before first paint, so there is no flash. */
-const THEME_SCRIPT = `try{var s=localStorage.getItem('portfolio-theme');var d=s?s==='dark':true;if(d)document.documentElement.classList.add('dark');if(localStorage.getItem('portfolio-language')==='en')document.documentElement.lang='en'}catch(e){document.documentElement.classList.add('dark')}`;
+const THEME_SCRIPT = `try{if(sessionStorage.getItem('intro-played'))document.documentElement.classList.add('intro-played');var s=localStorage.getItem('portfolio-theme');var d=s?s==='dark':true;if(d)document.documentElement.classList.add('dark');if(localStorage.getItem('portfolio-language')==='en')document.documentElement.lang='en'}catch(e){document.documentElement.classList.add('dark')}`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
