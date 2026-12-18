@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Montserrat } from "next/font/google";
+import { Montserrat, Space_Grotesk } from "next/font/google";
 import { PreferencesProvider } from "@/components/providers/preferences-provider";
 import { HERO_NAME, HERO_ROLE, HERO_TAGLINE } from "@/constants/hero-constants";
 import "./globals.css";
@@ -7,6 +7,12 @@ import "./globals.css";
 const montserrat = Montserrat({
   subsets: ["latin"],
   variable: "--font-montserrat",
+  display: "swap",
+});
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-display",
   display: "swap",
 });
 
@@ -24,7 +30,7 @@ const PREFS_SCRIPT = `try{if(sessionStorage.getItem('intro-played'))document.doc
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="pt-BR" className={montserrat.variable} suppressHydrationWarning>
+    <html lang="pt-BR" className={`${montserrat.variable} ${spaceGrotesk.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: PREFS_SCRIPT }} />
       </head>

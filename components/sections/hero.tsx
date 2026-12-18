@@ -50,11 +50,11 @@ export function Hero() {
           <p className="reveal mt-3 text-2xl font-light text-muted sm:text-3xl" style={delay(0.15)}>
             {pick(HERO_GREETING, language)} <span className="font-semibold text-fg">{HERO_NAME}</span>
           </p>
-          <h1 className="reveal text-gradient mt-3 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-5xl" style={delay(0.22)}>
+          <h1 className="reveal text-gradient mt-3 text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl" style={delay(0.22)}>
             {pick(HERO_ROLE, language)}
           </h1>
 
-          <p className="reveal mt-6 text-2xl font-semibold sm:text-4xl" style={delay(0.3)} aria-live="off">
+          <p className="reveal mt-6 font-display text-2xl font-semibold sm:text-4xl" style={delay(0.3)} aria-live="off">
             {intro.before} <FlipWords words={pick(FLIP_WORDS, language)} className="font-black" />
             {intro.after && ` ${intro.after}`}
           </p>

@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useScroll, useSpring, useTransform } from "motion/react";
+import { useScene3D } from "@/hooks/use-scene-3d";
 
 /** Ridge silhouettes drawn as SVG, so the layers cost a few hundred bytes instead of images. */
 const RIDGES = [
@@ -15,16 +16,20 @@ export function ParallaxBackground() {
   const progress = useSpring(scrollYProgress, { damping: 50 });
   const farY = useTransform(progress, [0, 0.5], ["0%", "70%"]);
   const midY = useTransform(progress, [0, 0.5], ["0%", "40%"]);
+  const scene3D = useScene3D();
   const planetX = useTransform(progress, [0, 0.5], ["0%", "-22%"]);
 
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 -z-20 overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-accent/10 to-accent/20" />
-      <motion.div style={{ x: planetX }} className="absolute right-[8%] top-[16%] hidden md:block">
-        <div className="relative size-44 rounded-full bg-[radial-gradient(circle_at_30%_30%,var(--accent-2),var(--accent)_55%,transparent_75%)] opacity-70 blur-[1px]">
-          <div className="absolute -inset-x-10 top-1/2 h-8 -translate-y-1/2 -rotate-12 rounded-[50%] border border-fg/20" />
-        </div>
-      </motion.div>
+      <div className="nebula absolute inset-0" />
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#05060f]" />
+      {!scene3D && (
+        <motion.div style={{ x: planetX }} className="absolute right-[8%] top-[16%] hidden md:block">
+          <div className="relative size-44 rounded-full bg-[radial-gradient(circle_at_30%_30%,var(--accent-2),var(--accent)_55%,transparent_75%)] opacity-70 blur-[1px]">
+            <div className="absolute -inset-x-10 top-1/2 h-8 -translate-y-1/2 -rotate-12 rounded-[50%] border border-fg/20" />
+          </div>
+        </motion.div>
+      )}
       {RIDGES.map((path, index) => (
         <motion.svg
           key={path}

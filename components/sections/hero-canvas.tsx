@@ -2,10 +2,11 @@
 
 import { Suspense } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Float, Stars } from "@react-three/drei";
+import { Environment, Float, Lightformer, Stars } from "@react-three/drei";
 import { easing } from "maath";
 import type { RefObject } from "react";
 import { Astronaut } from "@/components/portfolio/astronaut";
+import { HeroPlanet } from "@/components/portfolio/hero-planet";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import type { Pointer } from "@/helpers/pointer";
 
@@ -38,6 +39,12 @@ export default function HeroCanvas({ active, pointer }: HeroCanvasProps) {
       <pointLight position={[-3, 1, -2]} intensity={25} color="#2fd4ee" />
       <pointLight position={[2, -2, 2]} intensity={12} color="#8b7cff" />
       <Stars radius={60} depth={40} count={2500} factor={3.5} fade speed={0.6} />
+      <Environment resolution={128}>
+        <Lightformer form="rect" intensity={3} color="#8b7cff" position={[-4, 2, 3]} scale={[6, 3, 1]} />
+        <Lightformer form="rect" intensity={2.2} color="#2fd4ee" position={[4, 1, -3]} scale={[5, 4, 1]} />
+        <Lightformer form="ring" intensity={2.5} color="#ff8fb0" position={[0, 4, 1]} scale={4} />
+      </Environment>
+      <HeroPlanet position={mobile ? [1.5, 2.5, -5] : [7.8, 1.6, -6]} scale={mobile ? 0.42 : 0.8} />
       <Suspense fallback={null}>
         <Float speed={1.4} rotationIntensity={0.25} floatIntensity={0.8}>
           <Astronaut

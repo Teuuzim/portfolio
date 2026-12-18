@@ -50,6 +50,17 @@ export function Astronaut({ target, scale }: AstronautProps) {
       <RoundedBox args={[0.55, 0.7, 0.24]} radius={0.07} position={[0, 0.05, -0.34]}>
         <meshStandardMaterial color={suit} roughness={0.6} />
       </RoundedBox>
+      {/* backpack nozzles and a status strip */}
+      {[-0.15, 0.15].map((x) => (
+        <mesh key={x} position={[x, -0.34, -0.36]}>
+          <cylinderGeometry args={[0.07, 0.09, 0.14, 16]} />
+          <meshStandardMaterial color={JOINT} roughness={0.4} metalness={0.5} />
+        </mesh>
+      ))}
+      <mesh position={[0, 0.3, -0.46]}>
+        <boxGeometry args={[0.36, 0.03, 0.01]} />
+        <meshStandardMaterial color="#2fd4ee" emissive="#2fd4ee" emissiveIntensity={1.4} />
+      </mesh>
       {/* chest control panel */}
       <RoundedBox args={[0.3, 0.2, 0.05]} radius={0.02} position={[0, 0.1, 0.27]}>
         <meshStandardMaterial color={JOINT} roughness={0.4} />
@@ -81,8 +92,24 @@ export function Astronaut({ target, scale }: AstronautProps) {
       </mesh>
       <mesh position={[0, 0.86, 0.27]} scale={[0.95, 0.72, 0.55]}>
         <sphereGeometry args={[0.31, 32, 32]} />
-        <meshPhysicalMaterial color="#0a0f24" metalness={0.9} roughness={0.08} clearcoat={1} clearcoatRoughness={0.05} />
+        <meshPhysicalMaterial
+          color="#0a0f24"
+          metalness={0.9}
+          roughness={0.05}
+          clearcoat={1}
+          clearcoatRoughness={0.03}
+          iridescence={1}
+          iridescenceIOR={1.6}
+          envMapIntensity={1.6}
+        />
       </mesh>
+      {/* comms pods on both sides of the helmet */}
+      {[-1, 1].map((side) => (
+        <mesh key={side} position={[side * 0.39, 0.84, 0]} rotation={[0, 0, Math.PI / 2]}>
+          <cylinderGeometry args={[0.1, 0.1, 0.08, 20]} />
+          <meshStandardMaterial color={ACCENT} roughness={0.35} metalness={0.4} />
+        </mesh>
+      ))}
       <mesh position={[0.2, 1.2, 0]}>
         <cylinderGeometry args={[0.012, 0.012, 0.22, 8]} />
         <meshStandardMaterial color={JOINT} />
