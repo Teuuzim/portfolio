@@ -6,9 +6,10 @@ import { useInView, useScroll } from "motion/react";
 import { usePreferences } from "@/components/providers/preferences-provider";
 import { SceneBoundary } from "@/components/ui/scene-boundary";
 import { Reveal } from "@/components/ui/reveal";
-import { SectionHeading } from "@/components/ui/section-heading";
+import { HeadlineText } from "@/components/ui/headline";
+import { SectionHeader } from "@/components/ui/section-header";
 import { STACK, logoColor } from "@/constants/stack-constants";
-import { STACK_HINT, STACK_LIST_LABEL, STACK_TITLE } from "@/constants/skills-constants";
+import { STACK_HEADLINE, STACK_HINT, STACK_LIST_LABEL, STACK_TITLE } from "@/constants/skills-constants";
 import { pick } from "@/helpers/localize";
 import { useScene3D } from "@/hooks/use-scene-3d";
 
@@ -22,11 +23,15 @@ export function Skills() {
   const { scrollYProgress } = useScroll({ target: frame, offset: ["start end", "end start"] });
 
   return (
-    <section aria-labelledby="stack-title" className="px-5 py-24">
+    <section aria-labelledby="stack-title" className="c-space section-spacing">
       <div className="mx-auto max-w-6xl">
         <Reveal>
-          <SectionHeading id="stack-title">{pick(STACK_TITLE, language)}</SectionHeading>
-          <p className="mb-10 max-w-xl text-muted">{pick(STACK_HINT, language)}</p>
+          <SectionHeader
+            id="stack-title"
+            eyebrow={pick(STACK_TITLE, language)}
+            title={<HeadlineText headline={pick(STACK_HEADLINE, language)} />}
+          />
+          <p className="mb-10 mt-6 max-w-xl text-muted">{pick(STACK_HINT, language)}</p>
         </Reveal>
 
         {/* The list is always in the page: it is the 2D version and what crawlers and screen readers read. */}

@@ -37,3 +37,9 @@ export interface NavItem {
   id: string;
   label: Localized<string>;
 }
+
+/** A title where the second part is painted with the accent gradient. */
+export interface Headline {
+  plain: string;
+  highlight: string;
+}

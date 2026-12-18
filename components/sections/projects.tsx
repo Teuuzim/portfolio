@@ -5,8 +5,9 @@ import { usePreferences } from "@/components/providers/preferences-provider";
 import { HorizontalShowcase } from "@/components/projects/horizontal-showcase";
 import { ProjectCard } from "@/components/projects/project-card";
 import { Reveal } from "@/components/ui/reveal";
-import { SectionHeading } from "@/components/ui/section-heading";
-import { PROJECTS, PROJECTS_TITLE } from "@/constants/projects-constants";
+import { HeadlineText } from "@/components/ui/headline";
+import { SectionHeader } from "@/components/ui/section-header";
+import { PROJECTS, PROJECTS_EYEBROW, PROJECTS_HEADLINE } from "@/constants/projects-constants";
 import { pick } from "@/helpers/localize";
 import { useMediaQuery } from "@/hooks/use-media-query";
 
@@ -14,14 +15,22 @@ export function Projects() {
   const { language } = usePreferences();
   const reducedMotion = useReducedMotion() ?? false;
   const wide = useMediaQuery("(min-width: 1024px)");
-  const heading = <SectionHeading id="work-title">{pick(PROJECTS_TITLE, language)}</SectionHeading>;
+  const heading = (
+    <div className="mb-10">
+      <SectionHeader
+        id="work-title"
+        eyebrow={pick(PROJECTS_EYEBROW, language)}
+        title={<HeadlineText headline={pick(PROJECTS_HEADLINE, language)} />}
+      />
+    </div>
+  );
 
   return (
     <section id="work" aria-labelledby="work-title">
       {wide && !reducedMotion ? (
         <HorizontalShowcase heading={heading} />
       ) : (
-        <div className="px-5 py-24">
+        <div className="c-space section-spacing">
           <div className="mx-auto max-w-6xl">
             {heading}
             <ul className="grid gap-6 md:grid-cols-2">

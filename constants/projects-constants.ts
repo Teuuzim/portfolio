@@ -1,4 +1,4 @@
-import type { Localized, Project } from "@/types/portfolio-types";
+import type { Headline, Localized, Project } from "@/types/portfolio-types";
 
 export const PROJECTS_TITLE: Localized<string> = { pt: "Projetos", en: "Work" };
 export const PROJECT_LINK_LABEL: Localized<string> = { pt: "Ver site", en: "Visit site" };
@@ -68,3 +68,10 @@ export const PROJECTS: readonly Project[] = [
     tags: ["Chatbots", "Regras de negócio", "Automação"],
   },
 ];
+
+export const PROJECTS_EYEBROW: Localized<string> = { pt: "Projetos", en: "Work" };
+
+export const PROJECTS_HEADLINE: Localized<Headline> = {
+  pt: { plain: "Sites e sistemas que", highlight: "já estão no ar." },
+  en: { plain: "Websites and systems that are", highlight: "already live." },
+};

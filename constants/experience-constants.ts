@@ -1,4 +1,4 @@
-import type { Experience, Localized } from "@/types/portfolio-types";
+import type { Experience, Headline, Localized } from "@/types/portfolio-types";
 
 export const EXPERIENCE_TITLE: Localized<string> = { pt: "Experiência", en: "Experience" };
 
@@ -61,3 +61,10 @@ export const EXPERIENCES: readonly Experience[] = [
     },
   },
 ];
+
+export const EXPERIENCE_EYEBROW: Localized<string> = { pt: "Experiência", en: "Experience" };
+
+export const EXPERIENCE_HEADLINE: Localized<Headline> = {
+  pt: { plain: "Do primeiro emprego a", highlight: "fluxos de IA em produção." },
+  en: { plain: "From my first job to", highlight: "AI flows in production." },
+};
