@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePreferences } from "@/components/providers/preferences-provider";
 import { HERO_NAME } from "@/constants/hero-constants";
 import { NAV_ITEMS, NAV_SCROLLED_AT } from "@/constants/navigation-constants";
@@ -20,6 +20,19 @@ export function Navbar() {
   const scrolled = useScrolled(NAV_SCROLLED_AT);
   const active = useActiveSection(SECTION_IDS);
   const pt = language === "pt";
+  const menuButton = useRef<HTMLButtonElement>(null);
+
+  // Esc closes the mobile menu and hands focus back to the button that opened it.
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      menuButton.current?.focus();
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [open]);
 
   return (
     <header
@@ -62,6 +75,7 @@ export function Navbar() {
             {pt ? "EN" : "PT"}
           </button>
           <button
+            ref={menuButton}
             type="button"
             onClick={() => setOpen((value) => !value)}
             className={`${BUTTON} inline-flex md:hidden`}
