@@ -21,6 +21,8 @@ export function Skills() {
   const enabled = useScene3D();
   const frame = useRef<HTMLDivElement>(null);
   const visible = useInView(frame);
+  // The globe code only downloads when the section is about to scroll into view.
+  const near = useInView(frame, { once: true, margin: "400px 0px" });
   const { scrollYProgress } = useScroll({ target: frame, offset: ["start end", "end start"] });
 
   return (
@@ -38,9 +40,11 @@ export function Skills() {
         <div className={enabled ? "grid items-center gap-10 lg:grid-cols-12" : ""}>
           {enabled && (
             <div ref={frame} aria-hidden className="h-[24rem] w-full sm:h-[30rem] lg:col-span-5">
-              <SceneBoundary>
-                <SkillsGlobeCanvas active={visible} progress={scrollYProgress} />
-              </SceneBoundary>
+              {near && (
+                <SceneBoundary>
+                  <SkillsGlobeCanvas active={visible} progress={scrollYProgress} />
+                </SceneBoundary>
+              )}
             </div>
           )}
           {/* The cards are always in the page: they are the 2D version and what crawlers and screen readers read. */}
