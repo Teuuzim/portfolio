@@ -6,6 +6,7 @@ import { Html } from "@react-three/drei";
 import type { MotionValue } from "motion/react";
 import { Color, type Group, type Mesh, type ShaderMaterial } from "three";
 import { globeFragment, globeVertex } from "@/components/globe/globe-shader";
+import { GLOBE_SCROLL_SPIN } from "@/constants/skills-constants";
 import { STACK, logoColor } from "@/constants/stack-constants";
 import { fibonacciSphere } from "@/lib/sphere";
 
@@ -13,7 +14,7 @@ const RADIUS = 2.4;
 const POSITIONS = fibonacciSphere(STACK.length, RADIUS);
 
 interface GlobeProps {
-  /** 0..1 while the section crosses the screen; each full scroll adds turns to the globe. */
+  /** 0..1 while the section crosses the screen; a full scroll turns the globe GLOBE_SCROLL_SPIN radians. */
   progress: MotionValue<number>;
 }
 
@@ -29,7 +30,7 @@ function Planet({ progress }: GlobeProps) {
   useFrame((state, delta) => {
     if (group.current) {
       // Scroll sets the base angle; a slow drift keeps it alive while the page is still.
-      const target = progress.get() * Math.PI * 3 + state.clock.elapsedTime * 0.12;
+      const target = progress.get() * GLOBE_SCROLL_SPIN + state.clock.elapsedTime * 0.12;
       group.current.rotation.y += (target - group.current.rotation.y) * Math.min(1, delta * 4);
       group.current.rotation.x = 0.25;
     }
