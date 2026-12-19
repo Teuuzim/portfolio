@@ -18,4 +18,4 @@ export const STACK_HEADLINE: Localized<Headline> = {
 };
 
 /** Radians the globe turns while its section crosses the screen (2π is one full turn). */
-export const GLOBE_SCROLL_SPIN = Math.PI % 2;
+export const GLOBE_SCROLL_SPIN = Math.PI * 1.25;
