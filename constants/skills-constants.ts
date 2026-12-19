@@ -16,3 +16,6 @@ export const STACK_HEADLINE: Localized<Headline> = {
   pt: { plain: "Ferramentas que uso para", highlight: "entregar de ponta a ponta." },
   en: { plain: "Tools I use to", highlight: "ship end to end." },
 };
+
+/** Radians the globe turns while its section crosses the screen (2π is one full turn). */
+export const GLOBE_SCROLL_SPIN = Math.PI * 1.25;
