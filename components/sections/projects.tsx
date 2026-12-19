@@ -16,7 +16,7 @@ export function Projects() {
   const reducedMotion = useReducedMotion() ?? false;
   const wide = useMediaQuery("(min-width: 1024px)");
   const heading = (
-    <div className="mb-10">
+    <div className="mx-auto mb-10 max-w-6xl">
       <SectionHeader
         id="work-title"
         eyebrow={pick(PROJECTS_EYEBROW, language)}
@@ -28,7 +28,10 @@ export function Projects() {
   return (
     <section id="work" aria-labelledby="work-title">
       {wide && !reducedMotion ? (
-        <HorizontalShowcase heading={heading} />
+        <>
+          <div className="c-space pt-24">{heading}</div>
+          <HorizontalShowcase />
+        </>
       ) : (
         <div className="c-space section-spacing">
           <div className="mx-auto max-w-6xl">

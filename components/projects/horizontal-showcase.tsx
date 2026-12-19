@@ -1,34 +1,45 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useScroll, useTransform } from "motion/react";
-import { ProjectCard } from "@/components/projects/project-card";
-import { PROJECTS } from "@/constants/projects-constants";
+import { useRef, useState } from "react";
+import { motion, useMotionValueEvent, useScroll, useSpring, useTransform } from "motion/react";
+import { ProjectPanel } from "@/components/projects/project-panel";
+import { PREVIEW_WINDOW, PROJECTS, TRACK_SPRING } from "@/constants/projects-constants";
+import { activeIndex } from "@/helpers/showcase";
 
-/** Vertical scroll slides the cards sideways while the section stays pinned to the screen. */
-export function HorizontalShowcase({ heading }: { heading: React.ReactNode }) {
+/** Vertical scroll slides full-screen panels sideways while the section stays pinned to the screen. */
+export function HorizontalShowcase() {
+  const total = PROJECTS.length;
   const section = useRef<HTMLDivElement>(null);
-  const track = useRef<HTMLUListElement>(null);
+  const [active, setActive] = useState(0);
   const { scrollYProgress } = useScroll({ target: section, offset: ["start start", "end end"] });
-  // Reads the real widths on every frame, so a resize never leaves the last card cut off.
-  const x = useTransform(scrollYProgress, (progress) => {
-    const node = track.current;
-    if (!node) return 0;
-    const overflow = Math.max(0, node.scrollWidth - window.innerWidth + 48);
-    return -progress * overflow;
-  });
+  useMotionValueEvent(scrollYProgress, "change", (value) => setActive(activeIndex(value, total)));
+
+  const x = useSpring(useTransform(scrollYProgress, [0, 1], ["0vw", `-${(total - 1) * 100}vw`]), TRACK_SPRING);
+  const bar = useSpring(scrollYProgress, TRACK_SPRING);
 
   return (
-    <div ref={section} style={{ height: `${PROJECTS.length * 55 + 45}vh` }} className="relative">
-      <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden px-5 pt-20">
-        <div className="mx-auto w-full max-w-6xl">{heading}</div>
-        <motion.ul ref={track} style={{ x }} className="flex w-max gap-6 pl-[max(1.25rem,calc((100vw-72rem)/2))] pr-6">
+    <div ref={section} style={{ height: `${total * 100}vh` }} className="relative">
+      <div className="sticky top-0 h-screen overflow-hidden">
+        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+          <div className="absolute left-0 top-1/3 size-72 rounded-full bg-accent/10 blur-[140px]" />
+          <div className="absolute bottom-1/3 right-0 size-80 rounded-full bg-coral/10 blur-[140px]" />
+        </div>
+        <motion.ul style={{ x }} className="flex h-full will-change-transform">
           {PROJECTS.map((project, index) => (
-            <li key={project.id} className="w-[26rem] shrink-0">
-              <ProjectCard project={project} index={index} />
-            </li>
+            <ProjectPanel
+              key={project.id}
+              project={project}
+              index={index}
+              total={total}
+              live={Math.abs(index - active) <= PREVIEW_WINDOW}
+            />
           ))}
         </motion.ul>
+        <motion.div
+          aria-hidden
+          style={{ scaleX: bar, transformOrigin: "0% 50%" }}
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] bg-gradient-to-r from-coral via-accent to-accent-2"
+        />
       </div>
     </div>
   );

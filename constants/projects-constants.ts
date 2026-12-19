@@ -1,6 +1,31 @@
 import type { Headline, Localized, Project } from "@/types/portfolio-types";
 
 export const PROJECTS_TITLE: Localized<string> = { pt: "Projetos", en: "Work" };
+export const PROJECT_LIVE_LABEL: Localized<string> = { pt: "Ao vivo", en: "Live" };
+export const PROJECT_PREVIEW_LABEL: Localized<string> = { pt: "Prévia", en: "Preview" };
+
+/** The pinned showcase glides on a spring, so it eases in and out instead of tracking the wheel exactly. */
+export const TRACK_SPRING = { stiffness: 90, damping: 24, mass: 0.6 } as const;
+export const TILT_SPRING = { stiffness: 140, damping: 18 } as const;
+/** Degrees the preview leans as the pointer crosses it. */
+export const TILT_RANGE: { x: number[]; y: number[] } = { x: [7, -7], y: [-9, 9] };
+/** Live sites load only on the active panel and its neighbours, so six pages never load at once. */
+export const PREVIEW_WINDOW = 1;
+
+/** Each project borrows the colors of its own brand, so the row reads as a collection and not one repeated card. */
+const PROJECT_TINTS: Record<string, readonly [string, string]> = {
+  "eco-gold": ["#e6b84a", "#3ddc97"],
+  "in-and-out-beauty": ["#f472b6", "#c9a27e"],
+  "casa-do-fiat": ["#ff5a5f", "#ff9f43"],
+  "jota-auto-pecas": ["#9aa4b8", "#2fd4ee"],
+  "crm-autopecas": ["#2fd4ee", "#8b7cff"],
+  chatbots: ["#8b7cff", "#ec4899"],
+};
+
+export function projectTint(id: string): readonly [string, string] {
+  return PROJECT_TINTS[id] ?? ["#8b7cff", "#2fd4ee"];
+}
+
 export const PROJECT_LINK_LABEL: Localized<string> = { pt: "Ver site", en: "Visit site" };
 
 export const PROJECTS: readonly Project[] = [
