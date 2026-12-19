@@ -29,10 +29,10 @@ export function HeroAstronaut() {
         <div className="absolute inset-x-[-12%] bottom-0 top-[-12%] -z-10 rounded-full bg-[radial-gradient(closest-side,rgb(47_212_238/0.28),rgb(139_124_255/0.16)_55%,transparent)] blur-2xl" />
         <div className="hero-float h-full">
           <Image
-            src="/art/astronaut.webp"
+            src="/art/traveler.webp"
             alt=""
-            width={602}
-            height={955}
+            width={681}
+            height={1000}
             priority
             sizes="(min-width: 768px) 32vw, 60vw"
             className="h-full w-auto drop-shadow-[0_30px_60px_rgba(139,124,255,0.35)]"

@@ -13,16 +13,16 @@ export function ParallaxBackground() {
     <div aria-hidden className="pointer-events-none absolute inset-0 -z-20 overflow-hidden bg-bg">
       <motion.div style={{ y }} className="absolute inset-0 scale-110">
         <Image
-          src="/art/hero-bg.webp"
+          src="/art/hero-bg-left.webp"
           alt=""
           fill
           priority
           sizes="100vw"
-          className="object-cover object-[72%_center]"
+          className="object-cover object-[28%_center]"
         />
       </motion.div>
       {/* Darkens the left so the text stays readable, and melts the bottom into the page. */}
-      <div className="absolute inset-0 bg-gradient-to-r from-bg/85 via-bg/35 to-transparent md:from-bg/80 md:via-bg/20" />
+      <div className="absolute inset-0 bg-gradient-to-r from-bg/60 via-bg/10 to-transparent md:from-bg/55 md:via-bg/5" />
       <div className="absolute inset-0 bg-gradient-to-b from-bg/40 via-transparent via-55% to-bg" />
     </div>
   );
