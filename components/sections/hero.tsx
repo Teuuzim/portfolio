@@ -3,6 +3,7 @@
 import type { CSSProperties } from "react";
 import { usePreferences } from "@/components/providers/preferences-provider";
 import { FlipWords } from "@/components/portfolio/flip-words";
+import { HeroAstronaut } from "@/components/portfolio/hero-astronaut";
 import { ParallaxBackground } from "@/components/portfolio/parallax-background";
 import {
   FLIP_INTRO,
@@ -27,11 +28,12 @@ export function Hero() {
   const intro = pick(FLIP_INTRO, language);
 
   return (
-    <section id="home" className="relative flex min-h-screen items-center overflow-hidden c-space pb-72 pt-28 md:pb-24">
+    <section id="home" className="relative flex min-h-screen items-center overflow-hidden c-space pb-[60vh] pt-28 md:pb-24">
       <HeroScene />
       <ParallaxBackground />
+      <HeroAstronaut />
 
-      <div className="mx-auto w-full max-w-6xl">
+      <div className="relative z-10 mx-auto w-full max-w-6xl">
         <div className="max-w-3xl text-center md:text-left">
           <div
             className="reveal mb-6 inline-flex items-center gap-2 rounded-full border border-line bg-card/60 px-3 py-1.5 backdrop-blur-md"

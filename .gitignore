@@ -12,3 +12,6 @@ next-env.d.ts
 .netlify
 
 .claude/settings.local.json
+
+# raw artwork and reference photos, never published
+/art-src/
