@@ -7,17 +7,20 @@ import { PROJECT_LINK_LABEL } from "@/constants/projects-constants";
 import { pick } from "@/helpers/localize";
 import type { Project } from "@/types/portfolio-types";
 
-/** Every project gets its own pair of colors, so the row reads as a collection and not one repeated card. */
-const TINTS = [
-  ["#8b7cff", "#ec4899"],
-  ["#2fd4ee", "#8b7cff"],
-  ["#ff7a6b", "#ec4899"],
-  ["#3ddc97", "#2fd4ee"],
-] as const;
+/** Each project borrows the colors of its own brand, so the row reads as a collection and not one repeated card. */
+const TINTS: Record<string, readonly [string, string]> = {
+  "eco-gold": ["#e6b84a", "#3ddc97"],
+  "in-and-out-beauty": ["#f472b6", "#c9a27e"],
+  "casa-do-fiat": ["#ff5a5f", "#ff9f43"],
+  "jota-auto-pecas": ["#9aa4b8", "#2fd4ee"],
+  "crm-autopecas": ["#2fd4ee", "#8b7cff"],
+  chatbots: ["#8b7cff", "#ec4899"],
+};
+const DEFAULT_TINT = ["#8b7cff", "#2fd4ee"] as const;
 
 export function ProjectCard({ project, index }: { project: Project; index: number }) {
   const { language } = usePreferences();
-  const [from, to] = TINTS[index % TINTS.length];
+  const [from, to] = TINTS[project.id] ?? DEFAULT_TINT;
   const tint = { "--t1": from, "--t2": to } as CSSProperties;
 
   return (
