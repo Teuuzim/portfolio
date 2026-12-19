@@ -1,6 +1,8 @@
 import type { SimpleIcon } from 'simple-icons'
 import type { Localized } from '@/types/portfolio-types'
 import {
+  siAngular,
+  siC,
   siCss,
   siDocker,
   siExpress,
@@ -11,6 +13,7 @@ import {
   siJavascript,
   siLaravel,
   siMysql,
+  siOpenjdk,
   siN8n,
   siNextdotjs,
   siNodedotjs,
@@ -33,7 +36,14 @@ export interface StackItem {
   /** Proper name shown on the cards. */
   name: string
   group: StackGroupId
-  icon: SimpleIcon
+  /** Brand icon from simple-icons, or a neutral glyph when the brand has none. */
+  icon: Pick<SimpleIcon, 'path' | 'hex'>
+}
+
+/** A plain speech bubble for tools without a logo in simple-icons; not any brand's mark. */
+const CHAT_GLYPH = {
+  path: 'M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H10l-5 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z',
+  hex: '8B7CFF',
 }
 
 export const STACK_GROUPS: readonly { id: StackGroupId; title: Localized<string>; note: Localized<string> }[] = [
@@ -67,6 +77,7 @@ export const STACK_GROUPS: readonly { id: StackGroupId; title: Localized<string>
 export const STACK: StackItem[] = [
   { label: 'react', name: 'React', group: 'frontend', icon: siReact },
   { label: 'next.js', name: 'Next.js', group: 'frontend', icon: siNextdotjs },
+  { label: 'angular', name: 'Angular', group: 'frontend', icon: siAngular },
   { label: 'typescript', name: 'TypeScript', group: 'frontend', icon: siTypescript },
   { label: 'javascript', name: 'JavaScript', group: 'frontend', icon: siJavascript },
   { label: 'html-5', name: 'HTML5', group: 'frontend', icon: siHtml5 },
@@ -75,6 +86,8 @@ export const STACK: StackItem[] = [
   { label: 'node.js', name: 'Node.js', group: 'backend', icon: siNodedotjs },
   { label: 'express', name: 'Express', group: 'backend', icon: siExpress },
   { label: 'python', name: 'Python', group: 'backend', icon: siPython },
+  { label: 'java', name: 'Java', group: 'backend', icon: siOpenjdk },
+  { label: 'c', name: 'C', group: 'backend', icon: siC },
   { label: 'php', name: 'PHP', group: 'backend', icon: siPhp },
   { label: 'laravel', name: 'Laravel', group: 'backend', icon: siLaravel },
   { label: 'mysql', name: 'MySQL', group: 'data', icon: siMysql },
@@ -82,6 +95,7 @@ export const STACK: StackItem[] = [
   { label: 'supabase', name: 'Supabase', group: 'data', icon: siSupabase },
   { label: 'n8n', name: 'n8n', group: 'automation', icon: siN8n },
   { label: 'whatsapp', name: 'WhatsApp', group: 'automation', icon: siWhatsapp },
+  { label: 'uchat', name: 'uChat', group: 'automation', icon: CHAT_GLYPH },
   { label: 'git', name: 'Git', group: 'tools', icon: siGit },
   { label: 'github', name: 'GitHub', group: 'tools', icon: siGithub },
   { label: 'docker', name: 'Docker', group: 'tools', icon: siDocker },
