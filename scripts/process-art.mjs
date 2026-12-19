@@ -1,4 +1,4 @@
-// Turns the raw artwork in art-src/ into the web-ready files in public/art/.
+﻿// Turns the raw artwork in art-src/ into the web-ready files in public/art/.
 // Run with: node scripts/process-art.mjs
 import sharp from "sharp";
 
@@ -13,7 +13,7 @@ await sharp("art-src/hero-bg-source.jpg")
   .toFile(`${OUT}/hero-bg-left.webp`);
 
 // Space traveler: key out the flat green background and soften the edge.
-const { data, info } = await sharp("art-src/traveler-source.jpg").ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+const { data, info } = await sharp("art-src/traveler12-pockets.jpg").ensureAlpha().raw().toBuffer({ resolveWithObject: true });
 const { width, height, channels } = info;
 for (let i = 0; i < width * height; i++) {
   const o = i * channels;
@@ -32,6 +32,7 @@ for (let i = 0; i < width * height; i++) {
 await sharp(data, { raw: { width, height, channels } })
   .trim({ threshold: 1 })
   .webp({ quality: 88, alphaQuality: 95 })
-  .toFile(`${OUT}/traveler.webp`);
+  .toFile(`${OUT}/traveler-v12.webp`);
 
 console.log("art ready in", OUT);
+
