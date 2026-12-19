@@ -21,8 +21,8 @@ export function HorizontalShowcase() {
     <div ref={section} style={{ height: `${total * 100}vh` }} className="relative">
       <div className="sticky top-0 h-screen overflow-hidden">
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-          <div className="absolute left-0 top-1/3 size-72 rounded-full bg-accent/10 blur-[140px]" />
-          <div className="absolute bottom-1/3 right-0 size-80 rounded-full bg-coral/10 blur-[140px]" />
+          <div className="absolute left-0 top-1/3 size-72 glow [--glow:color-mix(in_srgb,var(--color-accent)_10%,transparent)]" />
+          <div className="absolute bottom-1/3 right-0 size-80 glow [--glow:color-mix(in_srgb,var(--color-coral)_10%,transparent)]" />
         </div>
         <motion.ul style={{ x }} className="flex h-full will-change-transform">
           {PROJECTS.map((project, index) => (
