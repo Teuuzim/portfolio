@@ -24,7 +24,7 @@ export const FLIP_INTRO: Localized<{ before: string; after: string }> = {
 };
 
 export const FLIP_WORDS: Localized<readonly string[]> = {
-  pt: ["escaláveis", "modernos", "confiáveis"],
+  pt: ["escaláveis", "modernos", "resilientes"],
   en: ["scalable", "modern", "reliable"],
 };
 
