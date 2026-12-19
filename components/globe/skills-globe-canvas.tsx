@@ -9,7 +9,7 @@ import { globeFragment, globeVertex } from "@/components/globe/globe-shader";
 import { STACK, logoColor } from "@/constants/stack-constants";
 import { fibonacciSphere } from "@/lib/sphere";
 
-const RADIUS = 2.2;
+const RADIUS = 2.4;
 const POSITIONS = fibonacciSphere(STACK.length, RADIUS);
 
 interface GlobeProps {

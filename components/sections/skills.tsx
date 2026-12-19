@@ -8,7 +8,8 @@ import { SceneBoundary } from "@/components/ui/scene-boundary";
 import { Reveal } from "@/components/ui/reveal";
 import { HeadlineText } from "@/components/ui/headline";
 import { SectionHeader } from "@/components/ui/section-header";
-import { STACK, logoColor } from "@/constants/stack-constants";
+import { StackGroup } from "@/components/skills/stack-group";
+import { STACK_GROUPS } from "@/constants/stack-constants";
 import { STACK_HEADLINE, STACK_HINT, STACK_LIST_LABEL, STACK_TITLE } from "@/constants/skills-constants";
 import { pick } from "@/helpers/localize";
 import { useScene3D } from "@/hooks/use-scene-3d";
@@ -34,25 +35,30 @@ export function Skills() {
           <p className="mb-10 mt-6 max-w-xl text-muted">{pick(STACK_HINT, language)}</p>
         </Reveal>
 
-        {/* The list is always in the page: it is the 2D version and what crawlers and screen readers read. */}
-        <ul aria-label={pick(STACK_LIST_LABEL, language)} className={enabled ? "sr-only" : "grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-6"}>
-          {STACK.map((item) => (
-            <li key={item.label} className="flex flex-col items-center gap-2 rounded-2xl border border-line bg-card p-4 text-sm">
-              <svg viewBox="0 0 24 24" className="size-8" fill={logoColor(item.icon.hex)} aria-hidden>
-                <path d={item.icon.path} />
-              </svg>
-              {item.label}
-            </li>
-          ))}
-        </ul>
-
-        {enabled && (
-          <div ref={frame} aria-hidden className="h-[26rem] w-full sm:h-[32rem]">
-            <SceneBoundary>
-              <SkillsGlobeCanvas active={visible} progress={scrollYProgress} />
-            </SceneBoundary>
+        <div className={enabled ? "grid items-center gap-10 lg:grid-cols-12" : ""}>
+          {enabled && (
+            <div ref={frame} aria-hidden className="h-[24rem] w-full sm:h-[30rem] lg:col-span-5">
+              <SceneBoundary>
+                <SkillsGlobeCanvas active={visible} progress={scrollYProgress} />
+              </SceneBoundary>
+            </div>
+          )}
+          {/* The cards are always in the page: they are the 2D version and what crawlers and screen readers read. */}
+          <div
+            role="group"
+            aria-label={pick(STACK_LIST_LABEL, language)}
+            className={enabled ? "grid gap-4 sm:grid-cols-2 lg:col-span-7" : "grid gap-4 sm:grid-cols-2 lg:grid-cols-3"}
+          >
+            {STACK_GROUPS.map((group, index) => (
+              <StackGroup
+                key={group.id}
+                group={group}
+                index={index}
+                className={enabled && STACK_GROUPS.length % 2 === 1 && index === STACK_GROUPS.length - 1 ? "sm:col-span-2" : ""}
+              />
+            ))}
           </div>
-        )}
+        </div>
       </div>
     </section>
   );
