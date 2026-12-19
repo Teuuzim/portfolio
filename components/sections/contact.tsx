@@ -13,8 +13,8 @@ export function Contact() {
   return (
     <section id="contact" aria-labelledby="contact-title" className="c-space section-spacing relative overflow-hidden">
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute left-1/3 top-1/3 h-80 w-80 rounded-full bg-accent/25 blur-[140px]" />
-        <div className="absolute bottom-0 right-1/4 h-72 w-72 rounded-full bg-coral/15 blur-[140px]" />
+        <div className="absolute left-1/3 top-1/3 h-80 w-80 glow [--glow:color-mix(in_srgb,var(--color-accent)_25%,transparent)]" />
+        <div className="absolute bottom-0 right-1/4 h-72 w-72 glow [--glow:color-mix(in_srgb,var(--color-coral)_15%,transparent)]" />
       </div>
       <div className="mx-auto max-w-4xl">
         <Reveal>

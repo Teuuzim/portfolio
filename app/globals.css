@@ -281,6 +281,12 @@
   }
 }
 
+/* A soft colored glow made from a gradient. It looks like a big blurred disc but costs no blur filter to paint. */
+.glow {
+  background: radial-gradient(closest-side, var(--glow), transparent);
+  scale: 2.4;
+}
+
 /* Painted-sky look: overlapping soft color clouds that drift slowly, with fine grain on top. */
 .nebula {
   background:

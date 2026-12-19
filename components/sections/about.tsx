@@ -30,8 +30,8 @@ export function About() {
   return (
     <section ref={section} id="about" aria-labelledby="about-title" className="c-space section-spacing relative overflow-hidden">
       <motion.div aria-hidden style={{ y: auroraY, opacity: auroraOpacity }} className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute left-1/4 top-1/3 h-72 w-72 rounded-full bg-accent/30 blur-[120px]" />
-        <div className="absolute bottom-1/4 right-1/4 h-80 w-80 rounded-full bg-coral/20 blur-[140px]" />
+        <div className="absolute left-1/4 top-1/3 h-72 w-72 glow [--glow:color-mix(in_srgb,var(--color-accent)_30%,transparent)]" />
+        <div className="absolute bottom-1/4 right-1/4 h-80 w-80 glow [--glow:color-mix(in_srgb,var(--color-coral)_20%,transparent)]" />
       </motion.div>
 
       <div className="mx-auto max-w-6xl">
