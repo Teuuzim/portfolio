@@ -4,8 +4,8 @@ export const HERO_NAME = "Matheus Vaz";
 export const HERO_FULL_NAME = "Matheus Henrique Vaz Marques";
 
 export const HERO_ROLE: Localized<string> = {
-  pt: "Desenvolvedor Full-Stack & Especialista em Automação com IA",
-  en: "Full-Stack Developer & AI Automation Specialist",
+  pt: "Desenvolvedor Full Stack | IA, Automações e Integrações",
+  en: "Full Stack Developer | AI, Automation & Integrations",
 };
 
 export const HERO_LOCATION = "Belo Horizonte, MG · Brasil";

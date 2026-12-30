@@ -4,23 +4,44 @@ export const EXPERIENCE_TITLE: Localized<string> = { pt: "Experiência", en: "Ex
 
 export const EXPERIENCES: readonly Experience[] = [
   {
-    id: "plugue-ia",
-    title: { pt: "Gestor de Automação", en: "Automation Manager" },
-    company: "plugue.ia",
-    place: { pt: "Remoto", en: "Remote" },
-    period: { pt: "out 2025 – atual", en: "Oct 2025 – present" },
+    id: "tvtech",
+    title: { pt: "Desenvolvedor Full Stack (projetos freelance)", en: "Full Stack Developer (freelance projects)" },
+    company: "TVTech",
+    place: { pt: "Híbrido", en: "Hybrid" },
+    period: { pt: "nov 2025 – atual", en: "Nov 2025 – present" },
     contents: {
       pt: [
-        "Crio e mantenho fluxos de atendimento com IA que ajudam empresas a qualificar e agendar leads.",
-        "Integro CRMs como Pipedrive e Kommo e registro os dados em planilhas e sistemas externos.",
-        "Implemento regras de negócio e a passagem para atendimento humano quando necessário.",
-        "Corrijo e melhoro bots existentes para as conversas continuarem precisas e úteis.",
+        "Desenvolvi o TVT CRM, com integração própria ao WhatsApp que cadastra leads a partir das conversas dos vendedores.",
+        "Implantei o CRM na Casa do Fiat e na Jota Auto Peças, com várias instâncias de WhatsApp e funil de vendas em kanban.",
+        "Estruturei a produção com Docker Compose em VPS, Caddy com HTTPS e deploy versionado pelo GitHub.",
+        "Cuidei do contato direto com os clientes, do levantamento de necessidades até a entrega.",
       ],
       en: [
-        "I create and maintain AI-powered service flows that help companies qualify and schedule leads.",
-        "I integrate CRMs such as Pipedrive and Kommo and record data in spreadsheets and external systems.",
-        "I implement business rules and the handoff to a human agent when needed.",
-        "I fix and improve existing bots so conversations stay accurate and useful.",
+        "I built TVT CRM, with its own WhatsApp integration that registers leads from the sales team’s conversations.",
+        "I rolled out the CRM at Casa do Fiat and Jota Auto Peças, with several WhatsApp instances and a kanban sales pipeline.",
+        "I set up production with Docker Compose on a VPS, Caddy with HTTPS and versioned deploys through GitHub.",
+        "I worked directly with the clients, from gathering requirements to delivery.",
+      ],
+    },
+  },
+  {
+    id: "plugue-ia",
+    title: { pt: "Desenvolvedor de Agentes de IA", en: "AI Agent Developer" },
+    company: "plugue.ia",
+    place: { pt: "Remoto", en: "Remote" },
+    period: { pt: "out 2025 – nov 2026", en: "Oct 2025 – Nov 2026" },
+    contents: {
+      pt: [
+        "Implementei e mantive agentes de IA conversacionais para 55 clientes, com cerca de 800 demandas concluídas.",
+        "Integrei os agentes a Pipedrive, Kommo, Ploomes, RD Station e Movidesk.",
+        "Construí agendamento automático no Google Agenda, com validação de disponibilidade, feriados e lembretes.",
+        "Criei roleta de vendedores, cadências de follow-up e rastreio da origem dos leads.",
+      ],
+      en: [
+        "I built and maintained conversational AI agents for 55 clients, with around 800 requests completed.",
+        "I integrated the agents with Pipedrive, Kommo, Ploomes, RD Station and Movidesk.",
+        "I built automatic scheduling on Google Calendar, with availability checks, holidays and reminders.",
+        "I created sales team lead rotation, follow-up cadences and lead source tracking.",
       ],
     },
   },

@@ -10,9 +10,9 @@
 
 [![Prévia do portfólio](public/og-image.jpg)](https://portfolio-teu.vercel.app/)
 
-Portfólio de **Matheus Henrique Vaz Marques**, Desenvolvedor Full-Stack e Especialista em Automação com IA. O site apresenta experiência, projetos, tecnologias, formação e contato numa interface bilíngue (PT/EN), com ilustrações próprias e uma seção de stack em 3D.
+Portfólio de **Matheus Henrique Vaz Marques**, Desenvolvedor Full Stack com foco em IA, automações e integrações. O site apresenta experiência, projetos, tecnologias, formação e contato numa interface bilíngue (PT/EN), com ilustrações próprias e uma seção de stack em 3D.
 
-> **English:** Personal portfolio of Matheus Vaz, Full-Stack Developer & AI Automation Specialist. Built with Next.js 16, React 19, TypeScript, Tailwind CSS 4, with a bilingual (PT/EN) interface, original artwork and a 3D skills globe.
+> **English:** Personal portfolio of Matheus Vaz, Full Stack Developer focused on AI, automation and integrations. Built with Next.js 16, React 19, TypeScript, Tailwind CSS 4, with a bilingual (PT/EN) interface, original artwork and a 3D skills globe.
 
 ## Projetos em destaque
 

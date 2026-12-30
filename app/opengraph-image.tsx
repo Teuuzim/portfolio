@@ -1,7 +1,8 @@
 import { ImageResponse } from "next/og";
-import { HERO_NAME } from "@/constants/hero-constants";
+import { HERO_NAME, HERO_ROLE } from "@/constants/hero-constants";
+import { SITE_TITLE } from "@/constants/seo-constants";
 
-export const alt = `${HERO_NAME} | Full-Stack Developer & AI Automation Specialist`;
+export const alt = SITE_TITLE;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -24,8 +25,8 @@ export default function OpengraphImage() {
       >
         <div style={{ fontSize: 30, color: "#2fd4ee", letterSpacing: 6 }}>PORTFÓLIO</div>
         <div style={{ fontSize: 96, fontWeight: 700, marginTop: 24 }}>{HERO_NAME}</div>
-        <div style={{ fontSize: 44, marginTop: 16, color: "#b3acee" }}>
-          Full-Stack Developer & AI Automation Specialist
+        <div style={{ fontSize: 40, marginTop: 16, color: "#b3acee" }}>
+          {HERO_ROLE.en}
         </div>
       </div>
     ),
