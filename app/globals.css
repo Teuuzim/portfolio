@@ -322,8 +322,8 @@
 }
 
 @keyframes hero-float {
-  0%, 100% { transform: translateY(0) rotate(-1.2deg); }
-  50% { transform: translateY(-14px) rotate(1.2deg); }
+  0%, 100% { transform: translateY(0) rotate(-0.3deg); }
+  50% { transform: translateY(-8px) rotate(0.3deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {

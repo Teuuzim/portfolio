@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect } from "react";
 import { motion, useMotionValue, useSpring } from "motion/react";
 
-/** The hero illustration: it floats on its own and leans a little toward the pointer. */
+/** The hero portrait: it rises from the bottom edge, floats on its own and leans a little toward the pointer. */
 export function HeroAstronaut() {
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -13,8 +13,8 @@ export function HeroAstronaut() {
 
   useEffect(() => {
     const onMove = (event: PointerEvent) => {
-      x.set((event.clientX / window.innerWidth - 0.5) * -26);
-      y.set((event.clientY / window.innerHeight - 0.5) * -18);
+      x.set((event.clientX / window.innerWidth - 0.5) * -14);
+      y.set((event.clientY / window.innerHeight - 0.5) * -10);
     };
     window.addEventListener("pointermove", onMove, { passive: true });
     return () => window.removeEventListener("pointermove", onMove);
@@ -23,19 +23,19 @@ export function HeroAstronaut() {
   return (
     <div
       aria-hidden
-      className="pointer-events-none absolute right-[5%] top-1/2 z-0 h-[72vh] -translate-y-1/2 max-md:hidden"
+      className="pointer-events-none absolute bottom-0 right-[4%] z-0 h-[min(80vh,34vw)] max-md:hidden xl:right-[7%] xl:h-[min(80vh,46vw)]"
     >
       <motion.div style={{ x: smoothX, y: smoothY }} className="relative h-full">
         <div className="absolute inset-x-[-12%] bottom-0 top-[-12%] -z-10 rounded-full bg-[radial-gradient(closest-side,rgb(47_212_238/0.28),rgb(139_124_255/0.16)_55%,transparent)] blur-2xl" />
         <div className="hero-float h-full">
           <Image
-            src="/art/traveler-v12.webp"
+            src="/art/portrait-v13.webp"
             alt=""
-            width={378}
-            height={1035}
+            width={601}
+            height={1074}
             priority
-            sizes="(min-width: 768px) 20vw, 40vw"
-            className="h-full w-auto drop-shadow-[0_30px_60px_rgba(139,124,255,0.35)]"
+            sizes="(min-width: 768px) 26vw, 1px"
+            className="h-full w-auto max-w-none [mask-image:linear-gradient(to_bottom,black_68%,transparent_97%)]"
           />
         </div>
       </motion.div>

@@ -4,8 +4,8 @@ export const HERO_NAME = "Matheus Vaz";
 export const HERO_FULL_NAME = "Matheus Henrique Vaz Marques";
 
 export const HERO_ROLE: Localized<string> = {
-  pt: "Desenvolvedor Full-Stack & Especialista em Automação com IA",
-  en: "Full-Stack Developer & AI Automation Specialist",
+  pt: "Desenvolvedor Full Stack | IA, Automações e Integrações",
+  en: "Full Stack Developer | AI, Automation & Integrations",
 };
 
 export const HERO_LOCATION = "Belo Horizonte, MG · Brasil";
@@ -37,7 +37,7 @@ export const STATS: readonly Stat[] = [
   { value: "2+", label: { pt: "anos de experiência", en: "years of experience" } },
   { value: "4", label: { pt: "sites de clientes no ar", en: "client sites live" } },
   { value: "2", label: { pt: "lojas usando o CRM", en: "stores using the CRM" } },
-  { value: "PT·EN", label: { pt: "nativo e avançado", en: "native and advanced" } },
+  { value: "PT·EN", label: { pt: "nativo e intermediário", en: "native and intermediate" } },
 ];
 
 export const HERO_AVAILABLE: Localized<string> = {
