@@ -52,17 +52,6 @@ export const PROJECTS: readonly Project[] = [
     demo: "https://jotaautopecas.com",
   },
   {
-    id: "eco-gold",
-    title: "Eco Gold",
-    summary: {
-      pt: "Site comercial para compra e avaliação de ouro e joias, pensado para passar confiança e levar o visitante a pedir uma avaliação.",
-      en: "Commercial website for buying and appraising gold and jewelry, built to convey trust and lead visitors to request an appraisal.",
-    },
-    tags: ["Landing page", "Site institucional"],
-    image: "/projects/eco-gold.webp",
-    demo: "https://www.ecogoldoficial.com.br",
-  },
-  {
     id: "in-and-out-beauty",
     title: "In and Out Beauty",
     summary: {
@@ -72,6 +61,17 @@ export const PROJECTS: readonly Project[] = [
     tags: ["Marca pessoal", "Identidade visual"],
     image: "/projects/in-and-out-beauty.webp",
     demo: "https://anaclarafilgueiras.com.br",
+  },
+  {
+    id: "eco-gold",
+    title: "Eco Gold",
+    summary: {
+      pt: "Site comercial para compra e avaliação de ouro e joias, pensado para passar confiança e levar o visitante a pedir uma avaliação.",
+      en: "Commercial website for buying and appraising gold and jewelry, built to convey trust and lead visitors to request an appraisal.",
+    },
+    tags: ["Landing page", "Site institucional"],
+    image: "/projects/eco-gold.webp",
+    // Site offline (HTTP 402). Restore when it is back: demo: "https://www.ecogoldoficial.com.br",
   },
   {
     id: "crm-autopecas",
