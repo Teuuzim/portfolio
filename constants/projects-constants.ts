@@ -30,28 +30,6 @@ export const PROJECT_LINK_LABEL: Localized<string> = { pt: "Ver site", en: "Visi
 
 export const PROJECTS: readonly Project[] = [
   {
-    id: "eco-gold",
-    title: "Eco Gold",
-    summary: {
-      pt: "Site comercial para compra e avaliação de ouro e joias, pensado para passar confiança e levar o visitante a pedir uma avaliação.",
-      en: "Commercial website for buying and appraising gold and jewelry, built to convey trust and lead visitors to request an appraisal.",
-    },
-    tags: ["Landing page", "Site institucional"],
-    image: "/projects/eco-gold.webp",
-    demo: "https://www.ecogoldoficial.com.br",
-  },
-  {
-    id: "in-and-out-beauty",
-    title: "In and Out Beauty",
-    summary: {
-      pt: "Site da mentoria de Ana Clara Filgueiras: apresenta o programa, constrói autoridade e guia as interessadas até a inscrição.",
-      en: "Website for Ana Clara Filgueiras’ mentorship: it presents the program, builds authority and guides visitors to apply.",
-    },
-    tags: ["Marca pessoal", "Identidade visual"],
-    image: "/projects/in-and-out-beauty.webp",
-    demo: "https://anaclarafilgueiras.com.br",
-  },
-  {
     id: "casa-do-fiat",
     title: "Casa do Fiat",
     summary: {
@@ -72,6 +50,28 @@ export const PROJECTS: readonly Project[] = [
     tags: ["Landing page", "Autopeças"],
     image: "/projects/jota-auto-pecas.webp",
     demo: "https://jotaautopecas.com",
+  },
+  {
+    id: "eco-gold",
+    title: "Eco Gold",
+    summary: {
+      pt: "Site comercial para compra e avaliação de ouro e joias, pensado para passar confiança e levar o visitante a pedir uma avaliação.",
+      en: "Commercial website for buying and appraising gold and jewelry, built to convey trust and lead visitors to request an appraisal.",
+    },
+    tags: ["Landing page", "Site institucional"],
+    image: "/projects/eco-gold.webp",
+    demo: "https://www.ecogoldoficial.com.br",
+  },
+  {
+    id: "in-and-out-beauty",
+    title: "In and Out Beauty",
+    summary: {
+      pt: "Site da mentoria de Ana Clara Filgueiras: apresenta o programa, constrói autoridade e guia as interessadas até a inscrição.",
+      en: "Website for Ana Clara Filgueiras’ mentorship: it presents the program, builds authority and guides visitors to apply.",
+    },
+    tags: ["Marca pessoal", "Identidade visual"],
+    image: "/projects/in-and-out-beauty.webp",
+    demo: "https://anaclarafilgueiras.com.br",
   },
   {
     id: "crm-autopecas",
