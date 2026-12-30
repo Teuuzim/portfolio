@@ -18,10 +18,10 @@ Portfólio de **Matheus Henrique Vaz Marques**, Desenvolvedor Full-Stack e Espec
 
 O portfólio reúne projetos reais entregues para clientes, mostrados ao vivo na própria página:
 
-- **[Eco Gold](https://www.ecogoldoficial.com.br)** — site comercial para compra e avaliação de ouro e joias
-- **[In and Out Beauty](https://anaclarafilgueiras.com.br)** — site da mentoria de Ana Clara Filgueiras
 - **[Casa do Fiat](https://casadofiat.com.br)** — site institucional de peças Fiat, Jeep e RAM
 - **[Jota Auto Peças](https://jotaautopecas.com)** — landing page de autopeças multimarcas
+- **[In and Out Beauty](https://anaclarafilgueiras.com.br)** — site da mentoria de Ana Clara Filgueiras
+- **Eco Gold** — site comercial para compra e avaliação de ouro e joias
 - **CRM para Autopeças** — CRM baseado no EspoCRM, com integração ao WhatsApp, usado pelas duas lojas
 - **Fluxos de chatbot** — fluxos de atendimento com IA sob medida
 
